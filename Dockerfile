@@ -1,35 +1,34 @@
-# Stage 1: Build the React application
-FROM node:18-alpine as build
+# Build stage
+FROM node:20-alpine AS builder
 
 WORKDIR /app
 
-# Copy package files separately for better caching
-COPY package.json package-lock.json ./
+# Copy package files
+COPY package*.json ./
 
-# Install dependencies
-# Using npm ci for consistent and clean installs in CI/CD/Docker environments
+# Install dependencies (including devDependencies for build)
 RUN npm ci
 
-# Copy the rest of the application code
+# Copy source code
 COPY . .
 
 # Build the application
 RUN npm run build
 
-# Stage 2: Serve the application with Nginx
-FROM nginx:alpine
+# Production stage
+FROM node:20-alpine
 
-# Remove default nginx static assets
-RUN rm -rf /usr/share/nginx/html/*
+WORKDIR /app
 
-# Copy the static assets from the build stage
-COPY --from=build /app/build /usr/share/nginx/html
+# Install serve to run the application
+RUN npm install -g serve
 
-# Copy custom Nginx configuration
-COPY nginx.conf /etc/nginx/conf.d/default.conf
+# Copy build output from builder
+COPY --from=builder /app/build ./build
 
-# Expose port 8080 (Cloud Run default)
+# Cloud Run injects the PORT environment variable.
+# We map port 8080 for documentation, but the CMD uses the environment variable.
 EXPOSE 8080
 
-# Start Nginx
-CMD ["nginx", "-g", "daemon off;"]
+# Start the server on the port defined by Cloud Run
+CMD ["sh", "-c", "serve -s build -l tcp://0.0.0.0:$PORT"]
