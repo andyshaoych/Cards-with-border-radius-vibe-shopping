@@ -1,0 +1,362 @@
+/* Overlay.css */
+
+/* 1. Global / Layout */
+.overlay-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 10;
+  overflow: visible;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 2px;
+}
+
+/* 2. Sidebar Base */
+.sidebar {
+  position: absolute;
+  z-index: 20;
+  display: flex;
+  padding: 1.5rem;
+  /* p-6 */
+  transition: transform 700ms ease-in-out;
+  pointer-events: auto;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+/* 2a. Landscape Variants */
+.sidebar.landscape-left {
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 14rem;
+  /* w-56 */
+  flex-direction: column;
+  border-right: 1px solid rgba(255, 255, 255, 0.05);
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.8), transparent);
+}
+
+@media (min-width: 768px) {
+  .sidebar.landscape-left {
+    width: 18rem;
+    /* md:w-72 */
+  }
+}
+
+.sidebar.landscape-right {
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: 14rem;
+  flex-direction: column;
+  border-left: 1px solid rgba(255, 255, 255, 0.05);
+  background: linear-gradient(to left, rgba(0, 0, 0, 0.8), transparent);
+}
+
+@media (min-width: 768px) {
+  .sidebar.landscape-right {
+    width: 18rem;
+  }
+}
+
+/* 2b. Portrait Variants */
+.sidebar.portrait-top {
+  top: 0;
+  left: 0;
+  width: 100%;
+  max-height: 40%;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.9), transparent);
+}
+
+.sidebar.portrait-bottom {
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  max-height: 40%;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+}
+
+/* 2c. Hidden States */
+.hidden-translate-x-neg {
+  transform: translateX(-100%);
+}
+
+.hidden-translate-x-pos {
+  transform: translateX(100%);
+}
+
+.hidden-translate-y-neg {
+  transform: translateY(-100%);
+}
+
+.hidden-translate-y-pos {
+  transform: translateY(100%);
+}
+
+.visible-translate {
+  transform: translate(0, 0);
+}
+
+
+/* 3. Product Lists */
+.product-list {
+  display: flex;
+  gap: 1.5rem;
+  /* gap-6 */
+}
+
+.sidebar.landscape-left .product-list,
+.sidebar.landscape-right .product-list {
+  flex-direction: column;
+}
+
+.sidebar.portrait-top .product-list,
+.sidebar.portrait-bottom .product-list {
+  flex-direction: row;
+  overflow-x: auto;
+  gap: 1rem;
+  scroll-snap-type: x mandatory;
+}
+
+.sidebar.portrait-top .product-wrapper,
+.sidebar.portrait-bottom .product-wrapper {
+  min-width: 240px;
+  scroll-snap-align: center;
+}
+
+/* 4. Product Card */
+.product-card {
+  position: relative;
+  background: rgba(255, 255, 255, 0.05);
+  /* bg-white/5 */
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0.75rem;
+  /* rounded-xl */
+  padding: 1rem;
+  transition: all 300ms;
+  cursor: default;
+  /* overflow: hidden; */
+  /* Removing overflow to let hover effects work? Input didn't have hidden */
+}
+
+.product-card:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: scale(1.02);
+  box-shadow: 0 10px 15px -3px rgba(6, 182, 212, 0.2),
+    0 4px 6px -2px rgba(6, 182, 212, 0.1);
+  /* shadow-cyan-500/20 */
+}
+
+/* Alignment variants */
+.product-card.left {
+  text-align: left;
+}
+
+.product-card.right {
+  text-align: right;
+}
+
+/* 5. Hover Indicator Line */
+.hover-indicator {
+  position: absolute;
+  background-color: rgb(34, 211, 238);
+  /* cyan-400 */
+  transition: transform 300ms;
+}
+
+/* Transform origins for the line scaling */
+/* Portrait: Bottom/Top lines */
+.indicator-portrait-left {
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  width: 100%;
+  transform: scaleX(0);
+}
+
+.indicator-portrait-right {
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  width: 100%;
+  transform: scaleX(0);
+}
+
+.product-card:hover .indicator-portrait-left,
+.product-card:hover .indicator-portrait-right {
+  transform: scaleX(1);
+}
+
+/* Landscape: Side lines */
+.indicator-landscape-left {
+  top: 0;
+  bottom: 0;
+  right: 0;
+  height: 100%;
+  width: 4px;
+  border-top-right-radius: 0.75rem;
+  border-bottom-right-radius: 0.75rem;
+  transform: scaleY(0);
+}
+
+.indicator-landscape-right {
+  top: 0;
+  bottom: 0;
+  left: 0;
+  height: 100%;
+  width: 4px;
+  border-top-left-radius: 0.75rem;
+  border-bottom-left-radius: 0.75rem;
+  transform: scaleY(0);
+}
+
+.product-card:hover .indicator-landscape-left,
+.product-card:hover .indicator-landscape-right {
+  transform: scaleY(1);
+}
+
+
+/* 6. Card Inner Layout */
+.card-inner {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.card-inner.reverse {
+  flex-direction: row-reverse;
+}
+
+/* 7. Image/Icon Box */
+.card-image {
+  width: 3rem;
+  /* w-12 */
+  height: 3rem;
+  /* h-12 */
+  flex-shrink: 0;
+  border-radius: 0.5rem;
+  /* rounded-lg */
+  background: linear-gradient(to bottom right, rgb(22, 78, 99), rgb(15, 23, 42));
+  /* from-cyan-900 to-slate-900 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  /* text-2xl */
+  box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* 8. Text Content */
+.card-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.card-title {
+  color: white;
+  font-weight: 500;
+  line-height: 1.25;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 1rem;
+}
+
+.card-desc {
+  font-size: 0.75rem;
+  /* text-xs */
+  color: rgb(156, 163, 175);
+  /* text-gray-400 */
+  margin-top: 0.25rem;
+  margin-bottom: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 9. Action Row (Price + Buy) */
+.card-action-row {
+  display: flex;
+  align-items: center;
+  margin-top: 0.75rem;
+  /* mt-3 */
+  width: 100%;
+}
+
+.card-action-row.left {
+  justify-content: space-between;
+}
+
+.card-action-row.right {
+  justify-content: space-between;
+  flex-direction: row-reverse;
+}
+
+.card-price {
+  color: rgb(34, 211, 238);
+  /* text-cyan-400 */
+  font-family: monospace;
+  font-weight: 700;
+}
+
+.card-buy-btn {
+  background-color: white;
+  color: black;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.25rem 0.75rem;
+  border-radius: 0.25rem;
+  border: none;
+  cursor: pointer;
+  transition: background-color 150ms;
+}
+
+.card-buy-btn:hover {
+  background-color: rgb(34, 211, 238);
+}
+
+/* 10. Footer info (Sys Ver) */
+.footer-info {
+  margin-top: auto;
+  padding-top: 2rem;
+  text-align: right;
+  display: block;
+  /* Ensure it shows in landscape */
+}
+
+.footer-text-1 {
+  font-size: 0.75rem;
+  color: rgb(107, 114, 128);
+  /* text-gray-500 */
+  font-family: monospace;
+  margin: 0;
+}
+
+.footer-text-2 {
+  font-size: 0.75rem;
+  color: rgba(22, 78, 99, 0.5);
+  /* cyan-900/50 */
+  font-family: monospace;
+  margin: 0;
+}
